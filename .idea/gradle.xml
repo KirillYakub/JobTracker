@@ -25,6 +25,10 @@
             <option value="$PROJECT_DIR$/benchmark" />
             <option value="$PROJECT_DIR$/build-logic" />
             <option value="$PROJECT_DIR$/build-logic/convention" />
+            <option value="$PROJECT_DIR$/companion" />
+            <option value="$PROJECT_DIR$/companion/data" />
+            <option value="$PROJECT_DIR$/companion/domain" />
+            <option value="$PROJECT_DIR$/companion/presentation" />
             <option value="$PROJECT_DIR$/core" />
             <option value="$PROJECT_DIR$/core/database" />
             <option value="$PROJECT_DIR$/core/domain" />
@@ -39,6 +43,10 @@
             <option value="$PROJECT_DIR$/statistics/data" />
             <option value="$PROJECT_DIR$/statistics/domain" />
             <option value="$PROJECT_DIR$/statistics/presentation" />
+            <option value="$PROJECT_DIR$/tasks" />
+            <option value="$PROJECT_DIR$/tasks/data" />
+            <option value="$PROJECT_DIR$/tasks/domain" />
+            <option value="$PROJECT_DIR$/tasks/presentation" />
             <option value="$PROJECT_DIR$/vacancy" />
             <option value="$PROJECT_DIR$/vacancy/data" />
             <option value="$PROJECT_DIR$/vacancy/domain" />

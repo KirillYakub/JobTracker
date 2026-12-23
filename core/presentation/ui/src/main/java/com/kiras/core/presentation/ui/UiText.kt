@@ -1,8 +1,10 @@
 package com.kiras.core.presentation.ui
 
 import android.content.res.Resources
+import androidx.annotation.PluralsRes
 import androidx.annotation.StringRes
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 
 sealed interface UiText {
@@ -14,11 +16,18 @@ sealed interface UiText {
         val args: List<Any> = emptyList()
     ) : UiText
 
+    data class PluralResource(
+        @PluralsRes val id: Int,
+        val quantity: Int,
+        val args: List<Any> = emptyList()
+    ) : UiText
+
     @Composable
     fun asString(): String {
         return when (this) {
             is DynamicString -> value
             is StringResource -> stringResource(id, *args.toTypedArray())
+            is PluralResource -> pluralStringResource(id, quantity, *args.toTypedArray())
         }
     }
 
@@ -26,6 +35,7 @@ sealed interface UiText {
         return when (this) {
             is DynamicString -> value
             is StringResource -> resources.getString(id, *args.toTypedArray())
+            is PluralResource -> resources.getQuantityString(id, quantity, *args.toTypedArray())
         }
     }
 }

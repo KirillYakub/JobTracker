@@ -2,5 +2,6 @@
     <string name="app_name">JobTracker</string>
     <string name="nav_vacancies">Vacancies</string>
     <string name="nav_statistics">Statistics</string>
+    <string name="nav_tasks">Tasks</string>
     <string name="nav_rewards">Rewards</string>
 </resources>

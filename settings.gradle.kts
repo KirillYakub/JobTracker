@@ -45,4 +45,12 @@ include(":rewards:domain")
 include(":rewards:data")
 include(":rewards:presentation")
 
+include(":tasks:domain")
+include(":tasks:data")
+include(":tasks:presentation")
+
+include(":companion:domain")
+include(":companion:data")
+include(":companion:presentation")
+
 include(":benchmark")

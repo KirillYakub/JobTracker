@@ -81,7 +81,7 @@ fun ResponsePieChart(
             Text(
                 text = total.toString(),
                 style = MaterialTheme.typography.displaySmall,
-                fontWeight = FontWeight.SemiBold,
+                fontWeight = FontWeight.Medium,
                 color = MaterialTheme.colorScheme.onSurface
             )
             Text(

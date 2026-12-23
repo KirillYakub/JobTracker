@@ -2,74 +2,134 @@ package com.kiras.core.presentation.designsystem
 
 import androidx.compose.ui.graphics.Color
 
-val JobTrackerPrimaryLight = Color(0xFF415F91)
+val JobTrackerPrimaryLight = Color(0xFF6B63C7)
 val JobTrackerOnPrimaryLight = Color(0xFFFFFFFF)
-val JobTrackerPrimaryContainerLight = Color(0xFFD6E3FF)
-val JobTrackerOnPrimaryContainerLight = Color(0xFF284777)
-val JobTrackerSecondaryLight = Color(0xFF565F71)
+val JobTrackerPrimaryContainerLight = Color(0xFFEEECFA)
+val JobTrackerOnPrimaryContainerLight = Color(0xFF3B3480)
+val JobTrackerSecondaryLight = Color(0xFFA8573A)
 val JobTrackerOnSecondaryLight = Color(0xFFFFFFFF)
-val JobTrackerSecondaryContainerLight = Color(0xFFDAE2F9)
-val JobTrackerOnSecondaryContainerLight = Color(0xFF3E4759)
-val JobTrackerTertiaryLight = Color(0xFF705575)
+val JobTrackerSecondaryContainerLight = Color(0xFFF2A488)
+val JobTrackerOnSecondaryContainerLight = Color(0xFF2E2A35)
+val JobTrackerTertiaryLight = Color(0xFF3E8A68)
 val JobTrackerOnTertiaryLight = Color(0xFFFFFFFF)
-val JobTrackerTertiaryContainerLight = Color(0xFFFAD8FD)
-val JobTrackerOnTertiaryContainerLight = Color(0xFF573E5C)
+val JobTrackerTertiaryContainerLight = Color(0xFFE6F4EC)
+val JobTrackerOnTertiaryContainerLight = Color(0xFF1F5A41)
 val JobTrackerErrorLight = Color(0xFFBA1A1A)
 val JobTrackerOnErrorLight = Color(0xFFFFFFFF)
 val JobTrackerErrorContainerLight = Color(0xFFFFDAD6)
 val JobTrackerOnErrorContainerLight = Color(0xFF93000A)
-val JobTrackerBackgroundLight = Color(0xFFF9F9FF)
-val JobTrackerOnBackgroundLight = Color(0xFF191C20)
-val JobTrackerSurfaceLight = Color(0xFFF9F9FF)
-val JobTrackerOnSurfaceLight = Color(0xFF191C20)
-val JobTrackerSurfaceVariantLight = Color(0xFFE0E2EC)
-val JobTrackerOnSurfaceVariantLight = Color(0xFF44474E)
-val JobTrackerOutlineLight = Color(0xFF74777F)
-val JobTrackerOutlineVariantLight = Color(0xFFC4C6D0)
+val JobTrackerBackgroundLight = Color(0xFFFBF7F0)
+val JobTrackerOnBackgroundLight = Color(0xFF2E2A35)
+val JobTrackerSurfaceLight = Color(0xFFFBF7F0)
+val JobTrackerOnSurfaceLight = Color(0xFF2E2A35)
+val JobTrackerSurfaceVariantLight = Color(0xFFF1EBE2)
+val JobTrackerOnSurfaceVariantLight = Color(0xFF67616F)
+val JobTrackerOutlineLight = Color(0xFF9A93A3)
+val JobTrackerOutlineVariantLight = Color(0xFFEEE8DD)
+val JobTrackerSurfaceContainerLowestLight = Color(0xFFFFFFFF)
+val JobTrackerSurfaceContainerLowLight = Color(0xFFFFFDF9)
+val JobTrackerSurfaceContainerLight = Color(0xFFF7F2EA)
+val JobTrackerSurfaceContainerHighLight = Color(0xFFF3EEE6)
+val JobTrackerSurfaceContainerHighestLight = Color(0xFFEFE9E0)
 
-val JobTrackerPrimaryDark = Color(0xFFAAC7FF)
-val JobTrackerOnPrimaryDark = Color(0xFF0A305F)
-val JobTrackerPrimaryContainerDark = Color(0xFF284777)
-val JobTrackerOnPrimaryContainerDark = Color(0xFFD6E3FF)
-val JobTrackerSecondaryDark = Color(0xFFBEC6DC)
-val JobTrackerOnSecondaryDark = Color(0xFF283141)
-val JobTrackerSecondaryContainerDark = Color(0xFF3E4759)
-val JobTrackerOnSecondaryContainerDark = Color(0xFFDAE2F9)
-val JobTrackerTertiaryDark = Color(0xFFDDBCE0)
-val JobTrackerOnTertiaryDark = Color(0xFF3F2844)
-val JobTrackerTertiaryContainerDark = Color(0xFF573E5C)
-val JobTrackerOnTertiaryContainerDark = Color(0xFFFAD8FD)
+val JobTrackerPrimaryDark = Color(0xFFB7B1F0)
+val JobTrackerOnPrimaryDark = Color(0xFF2B2466)
+val JobTrackerPrimaryContainerDark = Color(0xFF4A4398)
+val JobTrackerOnPrimaryContainerDark = Color(0xFFE6E3FB)
+val JobTrackerSecondaryDark = Color(0xFFF6BDA6)
+val JobTrackerOnSecondaryDark = Color(0xFF4D2416)
+val JobTrackerSecondaryContainerDark = Color(0xFFC9805F)
+val JobTrackerOnSecondaryContainerDark = Color(0xFF1C1724)
+val JobTrackerTertiaryDark = Color(0xFFA6D9C0)
+val JobTrackerOnTertiaryDark = Color(0xFF12382A)
+val JobTrackerTertiaryContainerDark = Color(0xFF2C5A47)
+val JobTrackerOnTertiaryContainerDark = Color(0xFFE6F4EC)
 val JobTrackerErrorDark = Color(0xFFFFB4AB)
 val JobTrackerOnErrorDark = Color(0xFF690005)
 val JobTrackerErrorContainerDark = Color(0xFF93000A)
 val JobTrackerOnErrorContainerDark = Color(0xFFFFDAD6)
-val JobTrackerBackgroundDark = Color(0xFF111318)
-val JobTrackerOnBackgroundDark = Color(0xFFE2E2E9)
-val JobTrackerSurfaceDark = Color(0xFF111318)
-val JobTrackerOnSurfaceDark = Color(0xFFE2E2E9)
-val JobTrackerSurfaceVariantDark = Color(0xFF44474E)
-val JobTrackerOnSurfaceVariantDark = Color(0xFFC4C6D0)
-val JobTrackerOutlineDark = Color(0xFF8E9099)
-val JobTrackerOutlineVariantDark = Color(0xFF44474E)
+val JobTrackerBackgroundDark = Color(0xFF1C1724)
+val JobTrackerOnBackgroundDark = Color(0xFFECE6F0)
+val JobTrackerSurfaceDark = Color(0xFF1C1724)
+val JobTrackerOnSurfaceDark = Color(0xFFECE6F0)
+val JobTrackerSurfaceVariantDark = Color(0xFF3A3345)
+val JobTrackerOnSurfaceVariantDark = Color(0xFFCDC5D6)
+val JobTrackerOutlineDark = Color(0xFF968E9F)
+val JobTrackerOutlineVariantDark = Color(0xFF3A3345)
+val JobTrackerSurfaceContainerLowestDark = Color(0xFF241E2E)
+val JobTrackerSurfaceContainerLowDark = Color(0xFF221C2B)
+val JobTrackerSurfaceContainerDark = Color(0xFF282231)
+val JobTrackerSurfaceContainerHighDark = Color(0xFF2F2939)
+val JobTrackerSurfaceContainerHighestDark = Color(0xFF3A3345)
+
+val RatingBadLight = Color(0xFFF2A488)
+val RatingBadContainerLight = Color(0xFFFCEDE6)
+val RatingBadTextLight = Color(0xFFA5523F)
+val RatingNormalLight = Color(0xFFF4D58A)
+val RatingNormalContainerLight = Color(0xFFFCF3DC)
+val RatingNormalTextLight = Color(0xFF7D6420)
+val RatingGoodLight = Color(0xFF7CC2A0)
+val RatingGoodContainerLight = Color(0xFFE6F4EC)
+val RatingGoodTextLight = Color(0xFF2F7254)
+val RatingExcellentLight = Color(0xFF6B63C7)
+val RatingExcellentContainerLight = Color(0xFFEEECFA)
+val RatingExcellentTextLight = Color(0xFF514AA6)
+
+val RatingBadDark = Color(0xFFE59A80)
+val RatingBadContainerDark = Color(0xFF4A2C24)
+val RatingBadTextDark = Color(0xFFF6BDA6)
+val RatingNormalDark = Color(0xFFE6C677)
+val RatingNormalContainerDark = Color(0xFF473C1E)
+val RatingNormalTextDark = Color(0xFFF4D58A)
+val RatingGoodDark = Color(0xFF7CC2A0)
+val RatingGoodContainerDark = Color(0xFF214234)
+val RatingGoodTextDark = Color(0xFFA6D9C0)
+val RatingExcellentDark = Color(0xFFB7B1F0)
+val RatingExcellentContainerDark = Color(0xFF39336F)
+val RatingExcellentTextDark = Color(0xFFD9D5FA)
 
 val LightChartSeriesColors = listOf(
-    Color(0xFF257DE0),
-    Color(0xFFF47230),
-    Color(0xFF00B894),
-    Color(0xFFF2A600),
-    Color(0xFFEE7FAC),
-    Color(0xFF008A17),
-    Color(0xFF6A4CE2),
-    Color(0xFFEC4647)
+    Color(0xFF6B63C7),
+    Color(0xFFE08A69),
+    Color(0xFF3E8A68),
+    Color(0xFFE0B64F),
+    Color(0xFFD9839B),
+    Color(0xFF5E9BC9),
+    Color(0xFF9C7BC0),
+    Color(0xFFC9655A)
 )
 
 val DarkChartSeriesColors = listOf(
-    Color(0xFF338CED),
-    Color(0xFFE76624),
-    Color(0xFF00A888),
-    Color(0xFFD28E05),
-    Color(0xFFE24D8B),
-    Color(0xFF0AAC23),
-    Color(0xFF9887EF),
-    Color(0xFFEB6263)
+    Color(0xFFB7B1F0),
+    Color(0xFFF2A488),
+    Color(0xFF7CC2A0),
+    Color(0xFFF4D58A),
+    Color(0xFFEBA6B8),
+    Color(0xFF8FBEE3),
+    Color(0xFFC3A7E0),
+    Color(0xFFE58E84)
 )
+
+val MokoBodyLight = Color(0xFFC3BEF0)
+val MokoBody = Color(0xFF958EDB)
+val MokoBodyDark = Color(0xFF6E67BE)
+val MokoLimb = Color(0xFF7F78CC)
+val MokoFoot = Color(0xFF6F68C0)
+val MokoBellyLight = Color(0xFFFFFFFF)
+val MokoBelly = Color(0xFFE1DDF5)
+val MokoHornLight = Color(0xFFFDF0C8)
+val MokoHorn = Color(0xFFEBC46A)
+val MokoTuftLight = Color(0xFFD2CDF4)
+val MokoTuft = Color(0xFF8F88D8)
+val MokoSpot = Color(0xFFC9C4F1)
+val MokoBlush = Color(0xFFF4A39A)
+val MokoInk = Color(0xFF2E2A35)
+val MokoIris = Color(0xFF5A4F8F)
+val MokoMouth = Color(0xFF4A3B5C)
+val MokoTongue = Color(0xFFF08F8A)
+val MokoBookCover = Color(0xFFF2A488)
+val MokoPage = Color(0xFFFFF7F2)
+val MokoPageLine = Color(0xFFDCCFC6)
+val MokoSparkle = Color(0xFFF4D58A)
+val MokoHeart = Color(0xFFE59A88)
+val MokoSleepMark = Color(0xFF6B63C7)

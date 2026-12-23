@@ -15,4 +15,5 @@ val coreDatabaseModule = module {
     }
     single { get<JobTrackerDatabase>().vacancyDao }
     single { get<JobTrackerDatabase>().rewardDao }
+    single { get<JobTrackerDatabase>().dailyTaskDao }
 }

@@ -22,6 +22,12 @@
     <string name="stage_second">2nd stage</string>
     <string name="stage_final">Final stage</string>
     <string name="stage_offer">Offer</string>
+    <string name="stage_short_cv">CV</string>
+    <string name="stage_short_first">1st</string>
+    <string name="stage_short_second">2nd</string>
+    <string name="stage_short_final">Final</string>
+    <string name="stage_short_offer">Offer</string>
+    <string name="moko_description">Moko, your companion</string>
     <string name="rejected">Rejected</string>
     <string name="checkbox_description">%1$s, %2$s</string>
 

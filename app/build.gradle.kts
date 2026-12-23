@@ -44,6 +44,14 @@ dependencies {
     implementation(projects.rewards.data)
     implementation(projects.rewards.presentation)
 
+    implementation(projects.tasks.domain)
+    implementation(projects.tasks.data)
+    implementation(projects.tasks.presentation)
+
+    implementation(projects.companion.domain)
+    implementation(projects.companion.data)
+    implementation(projects.companion.presentation)
+
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation(libs.androidx.activity.compose)

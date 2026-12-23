@@ -20,6 +20,8 @@ import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -38,6 +40,8 @@ import com.kiras.core.domain.stage.StageProgress
 import com.kiras.core.presentation.designsystem.JobTrackerTheme
 import com.kiras.core.presentation.designsystem.components.FilterChipOption
 import com.kiras.core.presentation.designsystem.components.FilterChipRow
+import com.kiras.core.presentation.designsystem.components.tour.TourTarget
+import com.kiras.core.presentation.designsystem.components.tour.tourTarget
 import com.kiras.core.presentation.ui.ObserveAsEvents
 import com.kiras.core.presentation.ui.countryUi
 import com.kiras.vacancy.presentation.R
@@ -47,7 +51,7 @@ import com.kiras.vacancy.presentation.util.openLink
 import com.kiras.vacancy.presentation.util.shareFile
 import com.kiras.vacancy.presentation.vacancy_list.components.VacancyListEmptyState
 import com.kiras.vacancy.presentation.vacancy_list.components.VacancyListMenu
-import com.kiras.vacancy.presentation.vacancy_list.components.VacancyTable
+import com.kiras.vacancy.presentation.vacancy_list.components.VacancyCardList
 import com.kiras.vacancy.presentation.vacancy_list.model.VacancyRowUi
 import kotlinx.coroutines.launch
 import org.koin.compose.viewmodel.koinViewModel
@@ -56,6 +60,7 @@ import org.koin.compose.viewmodel.koinViewModel
 fun VacancyListScreenRoot(
     onAddVacancyClick: () -> Unit,
     onVacancyClick: (String) -> Unit,
+    avatar: @Composable () -> Unit = {},
     viewModel: VacancyListViewModel = koinViewModel()
 ) {
     val context = LocalContext.current
@@ -127,6 +132,7 @@ fun VacancyListScreenRoot(
     VacancyListScreen(
         state = viewModel.state,
         snackbarHostState = snackbarHostState,
+        avatar = avatar,
         onAction = { action ->
             when (action) {
                 VacancyListAction.OnAddVacancyClick -> onAddVacancyClick()
@@ -150,12 +156,15 @@ fun VacancyListScreenRoot(
 private fun VacancyListScreen(
     state: VacancyListState,
     snackbarHostState: SnackbarHostState,
+    avatar: @Composable () -> Unit,
     onAction: (VacancyListAction) -> Unit
 ) {
     Scaffold(
         topBar = {
             TopAppBar(
                 title = { Text(text = stringResource(R.string.vacancies)) },
+                navigationIcon = avatar,
+                colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.surface),
                 actions = {
                     if (state.isExporting || state.isBackupInProgress) {
                         CircularProgressIndicator(modifier = Modifier.padding(12.dp).size(24.dp))
@@ -167,7 +176,8 @@ private fun VacancyListScreen(
                             onDismiss = { onAction(VacancyListAction.OnMenuDismiss) },
                             onExportExcelClick = { onAction(VacancyListAction.OnExportClick) },
                             onExportBackupClick = { onAction(VacancyListAction.OnExportBackupClick) },
-                            onImportBackupClick = { onAction(VacancyListAction.OnImportBackupClick) }
+                            onImportBackupClick = { onAction(VacancyListAction.OnImportBackupClick) },
+                            modifier = Modifier.tourTarget(TourTarget.VACANCY_MENU)
                         )
                     }
                 }
@@ -177,7 +187,10 @@ private fun VacancyListScreen(
             ExtendedFloatingActionButton(
                 onClick = { onAction(VacancyListAction.OnAddVacancyClick) },
                 icon = { Icon(imageVector = Icons.Default.Add, contentDescription = null) },
-                text = { Text(text = stringResource(R.string.add_vacancy)) }
+                text = { Text(text = stringResource(R.string.add_vacancy)) },
+                containerColor = MaterialTheme.colorScheme.secondaryContainer,
+                contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
+                modifier = Modifier.tourTarget(TourTarget.ADD_VACANCY)
             )
         },
         snackbarHost = { SnackbarHost(hostState = snackbarHostState) }
@@ -214,7 +227,7 @@ private fun VacancyListScreen(
                     ),
                     modifier = Modifier.fillMaxSize()
                 )
-                else -> VacancyTable(
+                else -> VacancyCardList(
                     vacancies = state.vacancies,
                     onAction = onAction,
                     modifier = Modifier.fillMaxSize()
@@ -262,6 +275,7 @@ private fun VacancyListScreenPreview() {
                 isLoading = false
             ),
             snackbarHostState = remember { SnackbarHostState() },
+            avatar = {},
             onAction = {}
         )
     }

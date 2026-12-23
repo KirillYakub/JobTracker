@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -17,6 +18,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -27,6 +29,8 @@ import androidx.compose.ui.unit.dp
 import com.kiras.core.presentation.designsystem.JobTrackerTheme
 import com.kiras.core.presentation.designsystem.components.FilterChipOption
 import com.kiras.core.presentation.designsystem.components.FilterChipRow
+import com.kiras.core.presentation.designsystem.components.moko.MokoAvatar
+import com.kiras.core.presentation.designsystem.components.moko.MokoMood
 import com.kiras.core.presentation.ui.countryUi
 import com.kiras.statistics.domain.ResponseSlice
 import com.kiras.statistics.presentation.R
@@ -37,10 +41,12 @@ import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
 fun StatisticsScreenRoot(
+    avatar: @Composable () -> Unit = {},
     viewModel: StatisticsViewModel = koinViewModel()
 ) {
     StatisticsScreen(
         state = viewModel.state,
+        avatar = avatar,
         onAction = viewModel::onAction
     )
 }
@@ -49,11 +55,16 @@ fun StatisticsScreenRoot(
 @Composable
 private fun StatisticsScreen(
     state: StatisticsState,
+    avatar: @Composable () -> Unit,
     onAction: (StatisticsAction) -> Unit
 ) {
     Scaffold(
         topBar = {
-            TopAppBar(title = { Text(text = stringResource(R.string.statistics)) })
+            TopAppBar(
+                title = { Text(text = stringResource(R.string.statistics)) },
+                navigationIcon = avatar,
+                colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.surface)
+            )
         }
     ) { innerPadding ->
         Column(
@@ -88,14 +99,24 @@ private fun StatisticsScreen(
                         .padding(32.dp),
                     contentAlignment = Alignment.Center
                 ) {
-                    Text(
-                        text = stringResource(
-                            if (state.selectedCountryCodes.isEmpty()) R.string.no_statistics else R.string.no_statistics_for_filter
-                        ),
-                        style = MaterialTheme.typography.bodyLarge,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        textAlign = TextAlign.Center
-                    )
+                    Column(
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.spacedBy(16.dp)
+                    ) {
+                        MokoAvatar(
+                            mood = MokoMood.CHEERING,
+                            modifier = Modifier.width(120.dp),
+                            contentDescription = stringResource(R.string.moko_description)
+                        )
+                        Text(
+                            text = stringResource(
+                                if (state.selectedCountryCodes.isEmpty()) R.string.no_statistics else R.string.no_statistics_for_filter
+                            ),
+                            style = MaterialTheme.typography.bodyLarge,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            textAlign = TextAlign.Center
+                        )
+                    }
                 }
                 else -> BoxWithConstraints(
                     modifier = Modifier
@@ -145,6 +166,7 @@ private fun StatisticsScreenPreview() {
                 countries = listOf(countryUi("DE"), countryUi("NL")),
                 isLoading = false
             ),
+            avatar = {},
             onAction = {}
         )
     }

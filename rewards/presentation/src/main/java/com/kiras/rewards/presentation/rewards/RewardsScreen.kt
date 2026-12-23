@@ -2,6 +2,8 @@ package com.kiras.rewards.presentation.rewards
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -22,6 +24,7 @@ import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -34,6 +37,8 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.kiras.core.presentation.designsystem.JobTrackerTheme
+import com.kiras.core.presentation.designsystem.components.moko.MokoAvatar
+import com.kiras.core.presentation.designsystem.components.moko.MokoMood
 import com.kiras.core.presentation.ui.ObserveAsEvents
 import com.kiras.rewards.domain.RewardClaim
 import com.kiras.rewards.domain.RewardProgressCalculator
@@ -47,6 +52,7 @@ import java.time.Instant
 
 @Composable
 fun RewardsScreenRoot(
+    avatar: @Composable () -> Unit = {},
     viewModel: RewardsViewModel = koinViewModel()
 ) {
     val resources = LocalResources.current
@@ -65,6 +71,7 @@ fun RewardsScreenRoot(
     RewardsScreen(
         state = viewModel.state,
         snackbarHostState = snackbarHostState,
+        avatar = avatar,
         onAction = viewModel::onAction
     )
 }
@@ -74,17 +81,24 @@ fun RewardsScreenRoot(
 private fun RewardsScreen(
     state: RewardsState,
     snackbarHostState: SnackbarHostState,
+    avatar: @Composable () -> Unit,
     onAction: (RewardsAction) -> Unit
 ) {
     Scaffold(
         topBar = {
-            TopAppBar(title = { Text(text = stringResource(R.string.rewards)) })
+            TopAppBar(
+                title = { Text(text = stringResource(R.string.rewards)) },
+                navigationIcon = avatar,
+                colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.surface)
+            )
         },
         floatingActionButton = {
             ExtendedFloatingActionButton(
                 onClick = { onAction(RewardsAction.OnAddRewardClick) },
                 icon = { Icon(imageVector = Icons.Default.Add, contentDescription = null) },
-                text = { Text(text = stringResource(R.string.add_reward)) }
+                text = { Text(text = stringResource(R.string.add_reward)) },
+                containerColor = MaterialTheme.colorScheme.secondaryContainer,
+                contentColor = MaterialTheme.colorScheme.onSecondaryContainer
             )
         },
         snackbarHost = { SnackbarHost(hostState = snackbarHostState) }
@@ -105,12 +119,22 @@ private fun RewardsScreen(
                     .padding(32.dp),
                 contentAlignment = Alignment.Center
             ) {
-                Text(
-                    text = stringResource(R.string.no_rewards),
-                    style = MaterialTheme.typography.bodyLarge,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    textAlign = TextAlign.Center
-                )
+                Column(
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(16.dp)
+                ) {
+                    MokoAvatar(
+                        mood = MokoMood.EXCITED,
+                        modifier = Modifier.width(120.dp),
+                        contentDescription = stringResource(R.string.moko_description)
+                    )
+                    Text(
+                        text = stringResource(R.string.no_rewards),
+                        style = MaterialTheme.typography.bodyLarge,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        textAlign = TextAlign.Center
+                    )
+                }
             }
             else -> LazyColumn(
                 contentPadding = PaddingValues(start = 16.dp, top = 8.dp, end = 16.dp, bottom = 96.dp),
@@ -203,6 +227,7 @@ private fun RewardsScreenPreview() {
                 isLoading = false
             ),
             snackbarHostState = remember { SnackbarHostState() },
+            avatar = {},
             onAction = {}
         )
     }

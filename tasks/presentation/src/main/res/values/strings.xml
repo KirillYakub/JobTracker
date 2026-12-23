@@ -1,0 +1,96 @@
+<resources>
+    <string name="tasks">Tasks</string>
+    <string name="today">Today</string>
+    <string name="tomorrow">Tomorrow</string>
+    <string name="pick_date">Pick a date</string>
+    <string name="add_task">Add task</string>
+    <string name="results">Results</string>
+    <string name="more_options">More options</string>
+    <string name="export_tasks">Export tasks (JSON)</string>
+    <string name="import_tasks">Import tasks (JSON)</string>
+    <string name="tasks_exported">Tasks saved</string>
+    <plurals name="tasks_imported">
+        <item quantity="one">Imported %1$d task.</item>
+        <item quantity="other">Imported %1$d tasks.</item>
+    </plurals>
+    <string name="edit">Edit</string>
+    <string name="delete">Delete</string>
+    <string name="cancel">Cancel</string>
+    <string name="save">Save</string>
+    <string name="done">Done</string>
+    <string name="back">Back</string>
+
+    <string name="day_progress">%1$d of %2$d done</string>
+    <string name="day_empty_today">No plan for today yet. Add at least one task and I\'ll keep you company.</string>
+    <string name="day_empty_tomorrow">Tomorrow is empty. Let\'s plan at least one task!</string>
+    <string name="day_empty_other">No tasks on this day.</string>
+    <string name="day_all_done">Everything is done. I\'m so proud of you!</string>
+    <string name="day_running">We\'re studying together right now.</string>
+    <string name="day_keep_going">Nice pace! Keep going.</string>
+    <string name="moko_description">Moko, your companion</string>
+
+    <string name="task_running">%1$s of %2$s · running</string>
+    <string name="task_progress">%1$s of %2$s</string>
+    <string name="task_not_started">%1$s · not started</string>
+    <string name="task_done">Done</string>
+    <string name="task_open">Not done yet</string>
+    <string name="task_percent">%1$d%%</string>
+    <string name="start_timer">Start timer for %1$s</string>
+    <string name="stop_timer">Stop timer for %1$s</string>
+    <string name="complete_task">Mark %1$s as done</string>
+    <string name="uncomplete_task">Mark %1$s as not done</string>
+    <string name="next_rating_at">%1$s at %2$s</string>
+
+    <string name="rating_bad">Bad</string>
+    <string name="rating_normal">Normal</string>
+    <string name="rating_good">Good</string>
+    <string name="rating_excellent">Excellent</string>
+
+    <string name="new_task">New task</string>
+    <string name="edit_task">Edit task</string>
+    <string name="field_title">What do you want to do? *</string>
+    <string name="field_note">Note</string>
+    <string name="field_use_timer">Use a timer</string>
+    <string name="field_use_timer_hint">Track how long you spend. It completes at 100%, and you can keep going.</string>
+    <string name="field_hours">Hours</string>
+    <string name="field_minutes">Minutes</string>
+
+    <string name="complete_title">Mark as done?</string>
+    <string name="complete_note">How did it go? (optional)</string>
+    <string name="delete_task_title">Delete task?</string>
+    <string name="delete_task_text">%1$s will be removed.</string>
+
+    <string name="timer_title">Focus session</string>
+    <string name="timer_of_target">of %1$s · %2$d%%</string>
+    <string name="timer_hint">The timer keeps going after the goal. Leave the app and come back whenever you\'re done.</string>
+    <string name="timer_reached">%1$s reached</string>
+    <string name="timer_next">%1$s in %2$s</string>
+    <string name="timer_note">Note for today</string>
+    <string name="timer_start">Start</string>
+    <string name="timer_resume">Resume</string>
+    <string name="timer_stop">Stop for now</string>
+    <string name="timer_mark_done">Mark done</string>
+    <string name="timer_completed">Done</string>
+    <string name="timer_task_missing">This task no longer exists.</string>
+
+    <string name="summary_week">Week</string>
+    <string name="summary_month">Month</string>
+    <string name="summary_previous">Previous period</string>
+    <string name="summary_next">Next period</string>
+    <string name="summary_tasks_done">tasks done</string>
+    <string name="summary_tracked">tracked</string>
+    <string name="summary_average">of goal</string>
+    <string name="summary_no_average">–</string>
+    <string name="summary_headline_great">Great job!</string>
+    <string name="summary_headline_good">Good progress</string>
+    <string name="summary_headline_start">Every step counts</string>
+    <string name="summary_headline_empty">Nothing planned yet</string>
+    <string name="summary_days">Every day</string>
+    <string name="summary_days_hint">Taller and darker means more of the day\'s plan was done.</string>
+    <string name="summary_skipped">Skipped, no stress</string>
+    <string name="summary_nothing_skipped">Nothing skipped. Wow!</string>
+    <plurals name="summary_days_without_plan">
+        <item quantity="one">%1$d day had no plan.</item>
+        <item quantity="other">%1$d days had no plan.</item>
+    </plurals>
+</resources>

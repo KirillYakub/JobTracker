@@ -1,0 +1,33 @@
+<resources>
+    <string name="moko_description">Moko, your companion</string>
+    <string name="onboarding_intro_1">Hi! I\'m Moko.</string>
+    <string name="onboarding_intro_2">I\'ll live here with you and help with your job hunt and your daily plans.</string>
+    <string name="onboarding_intro_button">Nice to meet you!</string>
+    <string name="onboarding_ask_name">What\'s your name?</string>
+    <string name="onboarding_name_label">Your name</string>
+    <string name="onboarding_name_button">That\'s me</string>
+    <string name="onboarding_greeting">Nice to meet you, %1$s! Let me show you around, step by step.</string>
+    <string name="onboarding_greeting_button">Show me</string>
+    <string name="onboarding_next">Next</string>
+    <string name="onboarding_allow_notifications">Allow notifications</string>
+    <string name="onboarding_step">%1$d of %2$d</string>
+    <string name="onboarding_finish">That\'s the tour, %1$s! I\'ll stay in the top corner of every screen. Tap me any time.</string>
+    <string name="onboarding_finish_button">Let\'s start</string>
+
+    <string name="tour_add_vacancy">This is your vacancy list. Tap here to add every job you apply for.</string>
+    <string name="tour_vacancy_stage">Each vacancy card has a stage bar. Tap a step when you send your CV, pass an interview or get an offer.</string>
+    <string name="tour_vacancy_menu">Here you can export everything to Excel and back up or restore your vacancies.</string>
+    <string name="tour_add_task">Tasks is your daily plan. Add what you want to do today or tomorrow, with or without a timer.</string>
+    <string name="tour_task_progress">Timed tasks get a progress line: normal at 50%, good at 75%, excellent at 100%. The timer keeps going past 100%, and I\'ll study with you.</string>
+    <string name="tour_task_results">Every week and month I prepare your results here: what you finished and what you skipped.</string>
+    <string name="tour_reminder">Every day at 18:00 I\'ll remind you to plan tomorrow, and again every hour until you add at least one task. Allow notifications so I can reach you.</string>
+    <string name="tour_statistics">Statistics shows how your applications are going, by stage and country.</string>
+    <string name="tour_rewards">Rewards: set a treat for every few applications. You\'ve earned it!</string>
+
+    <string name="avatar_happy">Hi, %1$s! Let\'s do something good today.</string>
+    <string name="avatar_studying">I\'m studying with you, %1$s. Keep going!</string>
+    <string name="avatar_proud">Everything for today is done. I\'m proud of you, %1$s!</string>
+    <string name="avatar_bored">Tomorrow is empty… Let\'s plan at least one task?</string>
+    <string name="avatar_cheering">A rejection is just one step, %1$s. The next one can be yours!</string>
+    <string name="avatar_sleepy">It\'s late, %1$s. Time to rest. See you tomorrow!</string>
+</resources>
