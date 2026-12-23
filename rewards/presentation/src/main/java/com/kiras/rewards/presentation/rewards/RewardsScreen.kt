@@ -15,7 +15,7 @@ import androidx.compose.material.icons.filled.Add
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.ExtendedFloatingActionButton
+import com.kiras.core.presentation.designsystem.components.AddButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -23,8 +23,7 @@ import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.TopAppBar
-import androidx.compose.material3.TopAppBarDefaults
+import com.kiras.core.presentation.designsystem.components.JobTrackerTopBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -86,19 +85,16 @@ private fun RewardsScreen(
 ) {
     Scaffold(
         topBar = {
-            TopAppBar(
-                title = { Text(text = stringResource(R.string.rewards)) },
-                navigationIcon = avatar,
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.surface)
+            JobTrackerTopBar(
+                title = stringResource(R.string.rewards),
+                subtitle = stringResource(R.string.job_search),
+                avatar = avatar
             )
         },
         floatingActionButton = {
-            ExtendedFloatingActionButton(
+            AddButton(
                 onClick = { onAction(RewardsAction.OnAddRewardClick) },
-                icon = { Icon(imageVector = Icons.Default.Add, contentDescription = null) },
-                text = { Text(text = stringResource(R.string.add_reward)) },
-                containerColor = MaterialTheme.colorScheme.secondaryContainer,
-                contentColor = MaterialTheme.colorScheme.onSecondaryContainer
+                contentDescription = stringResource(R.string.add_reward)
             )
         },
         snackbarHost = { SnackbarHost(hostState = snackbarHostState) }
@@ -137,7 +133,7 @@ private fun RewardsScreen(
                 }
             }
             else -> LazyColumn(
-                contentPadding = PaddingValues(start = 16.dp, top = 8.dp, end = 16.dp, bottom = 96.dp),
+                contentPadding = PaddingValues(start = 16.dp, top = 8.dp, end = 16.dp, bottom = 112.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
                 modifier = Modifier
                     .fillMaxSize()

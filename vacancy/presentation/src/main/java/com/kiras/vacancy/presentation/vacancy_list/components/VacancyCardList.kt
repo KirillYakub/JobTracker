@@ -22,7 +22,7 @@ fun VacancyCardList(
 ) {
     LazyColumn(
         modifier = modifier.testTag("vacancy_table"),
-        contentPadding = PaddingValues(start = 16.dp, top = 4.dp, end = 16.dp, bottom = 96.dp),
+        contentPadding = PaddingValues(start = 16.dp, top = 4.dp, end = 16.dp, bottom = 112.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         itemsIndexed(items = vacancies, key = { _, vacancy -> vacancy.id }) { index, vacancy ->

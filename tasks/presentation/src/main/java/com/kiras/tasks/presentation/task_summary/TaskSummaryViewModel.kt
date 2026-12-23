@@ -68,7 +68,6 @@ class TaskSummaryViewModel(
             }
             TaskSummaryAction.OnPreviousClick -> anchor.value = shift(-1)
             TaskSummaryAction.OnNextClick -> if (state.canGoNext) anchor.value = shift(1)
-            TaskSummaryAction.OnBackClick -> Unit
         }
     }
 

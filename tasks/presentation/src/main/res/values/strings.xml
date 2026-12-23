@@ -27,7 +27,7 @@
     <string name="day_all_done">Everything is done. I\'m so proud of you!</string>
     <string name="day_running">We\'re studying together right now.</string>
     <string name="day_keep_going">Nice pace! Keep going.</string>
-    <string name="moko_description">Moko, your companion</string>
+    <string name="moko_description">Tasky, your companion</string>
 
     <string name="task_running">%1$s of %2$s · running</string>
     <string name="task_progress">%1$s of %2$s</string>

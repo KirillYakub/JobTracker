@@ -1,7 +1,8 @@
 <resources>
     <string name="vacancies">Vacancies</string>
+    <string name="job_search">Job search</string>
     <string name="add_vacancy">Add vacancy</string>
-    <string name="no_vacancies">No vacancies yet.\nTap “Add vacancy” to create the first one.</string>
+    <string name="no_vacancies">No vacancies yet.\nTap + to add the first one.</string>
     <string name="no_vacancies_for_filter">No vacancies for the selected countries.</string>
     <string name="all_countries">All</string>
     <string name="country_chip">%1$s %2$s</string>
@@ -27,7 +28,7 @@
     <string name="stage_short_second">2nd</string>
     <string name="stage_short_final">Final</string>
     <string name="stage_short_offer">Offer</string>
-    <string name="moko_description">Moko, your companion</string>
+    <string name="moko_description">Tasky, your companion</string>
     <string name="rejected">Rejected</string>
     <string name="checkbox_description">%1$s, %2$s</string>
 

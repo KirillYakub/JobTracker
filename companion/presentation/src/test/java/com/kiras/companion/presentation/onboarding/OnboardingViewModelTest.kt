@@ -80,7 +80,8 @@ class OnboardingViewModelTest {
 
         assertTrue(repository.profile.value.isOnboardingDone)
         assertFalse(viewModel.state.isVisible)
-        assertEquals(OnboardingEvent.OpenTab(CompanionTab.VACANCIES), events.first())
+        assertEquals(OnboardingEvent.OpenTab(CompanionTab.TASKS), events.first())
+        assertEquals(OnboardingEvent.OpenTab(CompanionTab.TASKS), events.last())
         assertEquals(TourStep.entries.size + 1, events.size)
     }
 }

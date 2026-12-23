@@ -1,18 +1,17 @@
 package com.kiras.jobtracker
 
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
 import androidx.navigation.NavDestination.Companion.hasRoute
-import androidx.navigation.NavDestination.Companion.hierarchy
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
@@ -49,22 +48,21 @@ fun NavigationRoot(navController: NavHostController) {
     val tourTargetRegistry = remember { TourTargetRegistry() }
     val backStackEntry by navController.currentBackStackEntryAsState()
     val destination = backStackEntry?.destination
-    val isBottomBarVisible = destination?.hasRoute<VacancyListRoute>() == true ||
-        destination?.hasRoute<DailyTasksRoute>() == true ||
-        destination?.hasRoute<StatisticsRoute>() == true ||
-        destination?.hasRoute<RewardsRoute>() == true
-    val hierarchy = destination?.hierarchy.orEmpty()
     val selectedTab = when {
-        hierarchy.any { it.hasRoute<TasksGraphRoute>() } -> BottomTab.TASKS
-        hierarchy.any { it.hasRoute<StatisticsGraphRoute>() } -> BottomTab.STATISTICS
-        hierarchy.any { it.hasRoute<RewardsGraphRoute>() } -> BottomTab.REWARDS
-        else -> BottomTab.VACANCIES
+        destination == null -> null
+        destination.hasRoute<DailyTasksRoute>() -> BottomTab.TODAY
+        destination.hasRoute<TaskSummaryRoute>() -> BottomTab.RESULTS
+        destination.hasRoute<VacancyListRoute>() -> BottomTab.VACANCIES
+        destination.hasRoute<StatisticsRoute>() -> BottomTab.STATISTICS
+        destination.hasRoute<RewardsRoute>() -> BottomTab.REWARDS
+        else -> null
     }
 
     fun navigateToTab(tab: BottomTab) {
         val route: Any = when (tab) {
+            BottomTab.TODAY -> TasksGraphRoute
+            BottomTab.RESULTS -> TaskSummaryRoute()
             BottomTab.VACANCIES -> VacancyGraphRoute
-            BottomTab.TASKS -> TasksGraphRoute
             BottomTab.STATISTICS -> StatisticsGraphRoute
             BottomTab.REWARDS -> RewardsGraphRoute
         }
@@ -81,72 +79,65 @@ fun NavigationRoot(navController: NavHostController) {
 
     CompositionLocalProvider(LocalTourTargetRegistry provides tourTargetRegistry) {
         Box(modifier = Modifier.fillMaxSize()) {
-            Scaffold(
-                contentWindowInsets = WindowInsets(0),
-                bottomBar = {
-                    if (isBottomBarVisible) {
-                        BottomNavigationBar(
-                            selectedTab = selectedTab,
-                            onTabClick = ::navigateToTab
+            NavHost(
+                navController = navController,
+                startDestination = TasksGraphRoute,
+                modifier = Modifier.fillMaxSize()
+            ) {
+                navigation<TasksGraphRoute>(startDestination = DailyTasksRoute()) {
+                    composable<DailyTasksRoute>(
+                        deepLinks = listOf(navDeepLink<DailyTasksRoute>(basePath = "jobtracker://tasks/plan"))
+                    ) {
+                        DailyTasksScreenRoot(
+                            onOpenTimer = { taskId -> navController.navigate(TaskTimerRoute(taskId)) },
+                            avatar = avatar
+                        )
+                    }
+                    composable<TaskTimerRoute> {
+                        TaskTimerScreenRoot(
+                            onBackClick = { navController.navigateUp() }
+                        )
+                    }
+                    composable<TaskSummaryRoute>(
+                        deepLinks = listOf(navDeepLink<TaskSummaryRoute>(basePath = "jobtracker://tasks/summary"))
+                    ) {
+                        TaskSummaryScreenRoot(avatar = avatar)
+                    }
+                }
+                navigation<VacancyGraphRoute>(startDestination = VacancyListRoute) {
+                    composable<VacancyListRoute> {
+                        VacancyListScreenRoot(
+                            onAddVacancyClick = { navController.navigate(VacancyEditRoute()) },
+                            onVacancyClick = { id -> navController.navigate(VacancyEditRoute(vacancyId = id)) },
+                            avatar = avatar
+                        )
+                    }
+                    composable<VacancyEditRoute> {
+                        VacancyEditScreenRoot(
+                            onBackClick = { navController.navigateUp() }
                         )
                     }
                 }
-            ) { innerPadding ->
-                NavHost(
-                    navController = navController,
-                    startDestination = VacancyGraphRoute,
-                    modifier = Modifier
-                        .padding(innerPadding)
-                        .consumeWindowInsets(innerPadding)
-                ) {
-                    navigation<VacancyGraphRoute>(startDestination = VacancyListRoute) {
-                        composable<VacancyListRoute> {
-                            VacancyListScreenRoot(
-                                onAddVacancyClick = { navController.navigate(VacancyEditRoute()) },
-                                onVacancyClick = { id -> navController.navigate(VacancyEditRoute(vacancyId = id)) },
-                                avatar = avatar
-                            )
-                        }
-                        composable<VacancyEditRoute> {
-                            VacancyEditScreenRoot(
-                                onBackClick = { navController.navigateUp() }
-                            )
-                        }
-                    }
-                    navigation<TasksGraphRoute>(startDestination = DailyTasksRoute()) {
-                        composable<DailyTasksRoute>(
-                            deepLinks = listOf(navDeepLink<DailyTasksRoute>(basePath = "jobtracker://tasks/plan"))
-                        ) {
-                            DailyTasksScreenRoot(
-                                onOpenTimer = { taskId -> navController.navigate(TaskTimerRoute(taskId)) },
-                                onOpenResults = { navController.navigate(TaskSummaryRoute()) },
-                                avatar = avatar
-                            )
-                        }
-                        composable<TaskTimerRoute> {
-                            TaskTimerScreenRoot(
-                                onBackClick = { navController.navigateUp() }
-                            )
-                        }
-                        composable<TaskSummaryRoute>(
-                            deepLinks = listOf(navDeepLink<TaskSummaryRoute>(basePath = "jobtracker://tasks/summary"))
-                        ) {
-                            TaskSummaryScreenRoot(
-                                onBackClick = { navController.navigateUp() }
-                            )
-                        }
-                    }
-                    navigation<StatisticsGraphRoute>(startDestination = StatisticsRoute) {
-                        composable<StatisticsRoute> {
-                            StatisticsScreenRoot(avatar = avatar)
-                        }
-                    }
-                    navigation<RewardsGraphRoute>(startDestination = RewardsRoute) {
-                        composable<RewardsRoute> {
-                            RewardsScreenRoot(avatar = avatar)
-                        }
+                navigation<StatisticsGraphRoute>(startDestination = StatisticsRoute) {
+                    composable<StatisticsRoute> {
+                        StatisticsScreenRoot(avatar = avatar)
                     }
                 }
+                navigation<RewardsGraphRoute>(startDestination = RewardsRoute) {
+                    composable<RewardsRoute> {
+                        RewardsScreenRoot(avatar = avatar)
+                    }
+                }
+            }
+            if (selectedTab != null) {
+                BottomNavigationBar(
+                    selectedTab = selectedTab,
+                    onTabClick = ::navigateToTab,
+                    modifier = Modifier
+                        .align(Alignment.BottomStart)
+                        .navigationBarsPadding()
+                        .padding(start = 16.dp, bottom = 16.dp)
+                )
             }
             OnboardingScreenRoot(
                 onTabRequest = { tab -> navigateToTab(tab.toBottomTab()) }
@@ -156,8 +147,8 @@ fun NavigationRoot(navController: NavHostController) {
 }
 
 private fun CompanionTab.toBottomTab(): BottomTab = when (this) {
+    CompanionTab.TASKS -> BottomTab.TODAY
     CompanionTab.VACANCIES -> BottomTab.VACANCIES
-    CompanionTab.TASKS -> BottomTab.TASKS
     CompanionTab.STATISTICS -> BottomTab.STATISTICS
     CompanionTab.REWARDS -> BottomTab.REWARDS
 }

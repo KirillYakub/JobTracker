@@ -1,6 +1,5 @@
 package com.kiras.tasks.presentation.task_summary
 
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -11,11 +10,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -23,10 +20,9 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.SegmentedButtonDefaults
 import androidx.compose.material3.SingleChoiceSegmentedButtonRow
-import androidx.compose.material3.Surface
+import com.kiras.core.presentation.designsystem.components.BorderedCard
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
-import androidx.compose.material3.TopAppBarDefaults
+import com.kiras.core.presentation.designsystem.components.JobTrackerTopBar
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -50,34 +46,28 @@ import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
 fun TaskSummaryScreenRoot(
-    onBackClick: () -> Unit,
+    avatar: @Composable () -> Unit = {},
     viewModel: TaskSummaryViewModel = koinViewModel()
 ) {
     TaskSummaryScreen(
         state = viewModel.state,
-        onAction = { action ->
-            if (action == TaskSummaryAction.OnBackClick) onBackClick()
-            viewModel.onAction(action)
-        }
+        avatar = avatar,
+        onAction = viewModel::onAction
     )
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun TaskSummaryScreen(
     state: TaskSummaryState,
+    avatar: @Composable () -> Unit,
     onAction: (TaskSummaryAction) -> Unit
 ) {
     Scaffold(
         topBar = {
-            TopAppBar(
-                title = { Text(text = stringResource(R.string.results)) },
-                navigationIcon = {
-                    IconButton(onClick = { onAction(TaskSummaryAction.OnBackClick) }) {
-                        Icon(imageVector = Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.back))
-                    }
-                },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.surface)
+            JobTrackerTopBar(
+                title = stringResource(R.string.results),
+                subtitle = stringResource(R.string.tasks),
+                avatar = avatar
             )
         }
     ) { innerPadding ->
@@ -86,7 +76,7 @@ private fun TaskSummaryScreen(
                 .fillMaxSize()
                 .padding(innerPadding)
                 .verticalScroll(rememberScrollState())
-                .padding(horizontal = 16.dp, vertical = 8.dp),
+                .padding(start = 16.dp, top = 8.dp, end = 16.dp, bottom = 112.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
             SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
@@ -96,8 +86,8 @@ private fun TaskSummaryScreen(
                         onClick = { onAction(TaskSummaryAction.OnPeriodSelect(period)) },
                         shape = SegmentedButtonDefaults.itemShape(index = index, count = SummaryPeriod.entries.size),
                         colors = SegmentedButtonDefaults.colors(
-                            activeContainerColor = MaterialTheme.colorScheme.primaryContainer,
-                            activeContentColor = MaterialTheme.colorScheme.onPrimaryContainer
+                            activeContainerColor = MaterialTheme.colorScheme.primary,
+                            activeContentColor = MaterialTheme.colorScheme.onPrimary
                         ),
                         label = {
                             Text(text = stringResource(if (period == SummaryPeriod.WEEK) R.string.summary_week else R.string.summary_month))
@@ -137,10 +127,8 @@ private fun TaskSummaryScreen(
                 averagePercent = state.averagePercent,
                 modifier = Modifier.fillMaxWidth()
             )
-            Surface(
+            BorderedCard(
                 shape = MaterialTheme.shapes.extraLarge,
-                color = MaterialTheme.colorScheme.surfaceContainerLowest,
-                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Column(
@@ -202,6 +190,7 @@ private fun TaskSummaryScreenPreview() {
                 daysWithoutPlan = 1,
                 isLoading = false
             ),
+            avatar = {},
             onAction = {}
         )
     }

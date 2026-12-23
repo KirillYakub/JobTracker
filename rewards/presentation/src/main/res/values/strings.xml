@@ -32,5 +32,6 @@
     <string name="claim_reward_confirm">Mark received</string>
     <string name="delete_reward_title">Delete reward?</string>
     <string name="delete_reward_text">%1$s and its received history will be removed.</string>
-    <string name="moko_description">Moko, your companion</string>
+    <string name="moko_description">Tasky, your companion</string>
+    <string name="job_search">Job search</string>
 </resources>

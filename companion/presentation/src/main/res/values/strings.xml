@@ -1,6 +1,6 @@
 <resources>
-    <string name="moko_description">Moko, your companion</string>
-    <string name="onboarding_intro_1">Hi! I\'m Moko.</string>
+    <string name="moko_description">Tasky, your companion</string>
+    <string name="onboarding_intro_1">Hi! I\'m Tasky.</string>
     <string name="onboarding_intro_2">I\'ll live here with you and help with your job hunt and your daily plans.</string>
     <string name="onboarding_intro_button">Nice to meet you!</string>
     <string name="onboarding_ask_name">What\'s your name?</string>
@@ -11,15 +11,17 @@
     <string name="onboarding_next">Next</string>
     <string name="onboarding_allow_notifications">Allow notifications</string>
     <string name="onboarding_step">%1$d of %2$d</string>
-    <string name="onboarding_finish">That\'s the tour, %1$s! I\'ll stay in the top corner of every screen. Tap me any time.</string>
+    <string name="onboarding_finish">That\'s the tour, %1$s! I\'ll stay in the top right corner of every screen. Tap me any time.</string>
     <string name="onboarding_finish_button">Let\'s start</string>
 
+    <string name="tour_job_search">This button opens your job search: vacancies, statistics and rewards live there, with their own menu.</string>
+    <string name="tour_back_to_tasks">And this button brings you back to your daily tasks.</string>
     <string name="tour_add_vacancy">This is your vacancy list. Tap here to add every job you apply for.</string>
     <string name="tour_vacancy_stage">Each vacancy card has a stage bar. Tap a step when you send your CV, pass an interview or get an offer.</string>
     <string name="tour_vacancy_menu">Here you can export everything to Excel and back up or restore your vacancies.</string>
-    <string name="tour_add_task">Tasks is your daily plan. Add what you want to do today or tomorrow, with or without a timer.</string>
+    <string name="tour_add_task">This is your daily plan. Tap here to add what you want to do today or tomorrow, with or without a timer.</string>
     <string name="tour_task_progress">Timed tasks get a progress line: normal at 50%, good at 75%, excellent at 100%. The timer keeps going past 100%, and I\'ll study with you.</string>
-    <string name="tour_task_results">Every week and month I prepare your results here: what you finished and what you skipped.</string>
+    <string name="tour_task_results">Here I prepare your weekly and monthly results: what you finished and what you skipped.</string>
     <string name="tour_reminder">Every day at 18:00 I\'ll remind you to plan tomorrow, and again every hour until you add at least one task. Allow notifications so I can reach you.</string>
     <string name="tour_statistics">Statistics shows how your applications are going, by stage and country.</string>
     <string name="tour_rewards">Rewards: set a treat for every few applications. You\'ve earned it!</string>

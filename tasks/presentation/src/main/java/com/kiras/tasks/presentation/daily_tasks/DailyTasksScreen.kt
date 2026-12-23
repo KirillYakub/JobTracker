@@ -4,7 +4,6 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -12,23 +11,19 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.BarChart
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FloatingActionButton
+import com.kiras.core.presentation.designsystem.components.AddButton
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.TopAppBar
-import androidx.compose.material3.TopAppBarDefaults
+import com.kiras.core.presentation.designsystem.components.JobTrackerTopBar
 import androidx.compose.material3.AlertDialog
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
@@ -63,7 +58,6 @@ import java.time.LocalDate
 @Composable
 fun DailyTasksScreenRoot(
     onOpenTimer: (String) -> Unit,
-    onOpenResults: () -> Unit,
     avatar: @Composable () -> Unit = {},
     viewModel: DailyTasksViewModel = koinViewModel()
 ) {
@@ -98,8 +92,7 @@ fun DailyTasksScreenRoot(
         avatar = avatar,
         onAction = { action ->
             when (action) {
-                DailyTasksAction.OnResultsClick -> onOpenResults()
-                DailyTasksAction.OnExportClick -> exportLauncher.launch("JobTracker_tasks_${LocalDate.now()}.json")
+                DailyTasksAction.OnExportClick -> exportLauncher.launch("Tasker_tasks_${LocalDate.now()}.json")
                 DailyTasksAction.OnImportClick -> importLauncher.launch(arrayOf("application/json", "text/plain", "application/octet-stream"))
                 else -> Unit
             }
@@ -118,27 +111,19 @@ private fun DailyTasksScreen(
 ) {
     Scaffold(
         topBar = {
-            TopAppBar(
-                title = {
-                    Column {
-                        Text(
-                            text = state.selectedDate.toDayTitle(),
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                        Text(text = stringResource(R.string.tasks))
+            JobTrackerTopBar(
+                title = stringResource(
+                    when (state.selectedDate) {
+                        state.today -> R.string.today
+                        state.today.plusDays(1) -> R.string.tomorrow
+                        else -> R.string.tasks
                     }
-                },
-                navigationIcon = avatar,
+                ),
+                subtitle = state.selectedDate.toDayTitle(),
+                avatar = avatar,
                 actions = {
                     if (state.isBackupInProgress) {
                         CircularProgressIndicator(modifier = Modifier.padding(12.dp).size(24.dp))
-                    }
-                    IconButton(
-                        onClick = { onAction(DailyTasksAction.OnResultsClick) },
-                        modifier = Modifier.tourTarget(TourTarget.TASK_RESULTS)
-                    ) {
-                        Icon(imageVector = Icons.Default.BarChart, contentDescription = stringResource(R.string.results))
                     }
                     TasksMenu(
                         isExpanded = state.isMenuExpanded,
@@ -147,20 +132,15 @@ private fun DailyTasksScreen(
                         onExportClick = { onAction(DailyTasksAction.OnExportClick) },
                         onImportClick = { onAction(DailyTasksAction.OnImportClick) }
                     )
-                },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.surface)
+                }
             )
         },
         floatingActionButton = {
-            FloatingActionButton(
+            AddButton(
                 onClick = { onAction(DailyTasksAction.OnAddTaskClick) },
-                shape = RoundedCornerShape(topStartPercent = 50, topEndPercent = 50, bottomStartPercent = 30, bottomEndPercent = 30),
-                containerColor = MaterialTheme.colorScheme.secondaryContainer,
-                contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
+                contentDescription = stringResource(R.string.add_task),
                 modifier = Modifier.tourTarget(TourTarget.ADD_TASK)
-            ) {
-                Icon(imageVector = Icons.Default.Add, contentDescription = stringResource(R.string.add_task))
-            }
+            )
         },
         snackbarHost = { SnackbarHost(hostState = snackbarHostState) }
     ) { innerPadding ->
@@ -178,7 +158,7 @@ private fun DailyTasksScreen(
                 modifier = Modifier
                     .fillMaxSize()
                     .padding(innerPadding),
-                contentPadding = PaddingValues(start = 16.dp, top = 4.dp, end = 16.dp, bottom = 96.dp),
+                contentPadding = PaddingValues(start = 16.dp, top = 4.dp, end = 16.dp, bottom = 112.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
                 item(key = "dates") {

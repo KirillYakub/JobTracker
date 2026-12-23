@@ -25,7 +25,6 @@ sealed interface DailyTasksAction {
     data class OnEditorMinutesChange(val value: String) : DailyTasksAction
     data object OnEditorSave : DailyTasksAction
     data object OnEditorDismiss : DailyTasksAction
-    data object OnResultsClick : DailyTasksAction
     data object OnMenuClick : DailyTasksAction
     data object OnMenuDismiss : DailyTasksAction
     data object OnExportClick : DailyTasksAction

@@ -75,7 +75,7 @@ class OnboardingViewModel(
         viewModelScope.launch {
             companionRepository.completeOnboarding()
             state = state.copy(isVisible = false)
-            eventChannel.send(OnboardingEvent.OpenTab(CompanionTab.VACANCIES))
+            eventChannel.send(OnboardingEvent.OpenTab(CompanionTab.TASKS))
         }
     }
 

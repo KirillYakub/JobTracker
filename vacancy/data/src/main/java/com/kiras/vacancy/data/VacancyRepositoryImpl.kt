@@ -99,7 +99,7 @@ class VacancyRepositoryImpl(
 
     private companion object {
         const val XLSX_MIME_TYPE = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
-        const val EXPORT_FILE_PREFIX = "JobTracker_"
+        const val EXPORT_FILE_PREFIX = "Tasker_"
         const val EXPORT_FILE_EXTENSION = ".xlsx"
         const val EXPORT_DATE_PATTERN = "yyyy-MM-dd_HH-mm-ss"
     }

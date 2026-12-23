@@ -118,7 +118,7 @@ class XlsxVacancyWriter(
     private val columnWidths = listOf(24.0, 18.0, 28.0, 16.0, 14.0, 40.0, 14.0, 18.0, 28.0, 10.0, 10.0, 10.0, 12.0, 10.0, 10.0, 16.0, 40.0, 18.0, 18.0)
 
     private companion object {
-        const val APPLICATION_NAME = "JobTracker"
+        const val APPLICATION_NAME = "Tasker"
         const val APPLICATION_VERSION = "1.0"
         const val HEADER_FILL_COLOR = "D6E3FF"
         const val DATE_FORMAT = "yyyy-mm-dd"

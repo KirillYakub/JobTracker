@@ -1,11 +1,11 @@
 <resources>
     <string name="notification_channel_reminders">Daily plan reminders</string>
-    <string name="notification_channel_reminders_description">Moko reminds you at 18:00 to plan tomorrow</string>
+    <string name="notification_channel_reminders_description">Tasky reminds you at 18:00 to plan tomorrow</string>
     <string name="notification_channel_results">Weekly and monthly results</string>
-    <string name="notification_channel_results_description">Moko tells you when your week or month report is ready</string>
-    <string name="notification_plan_title">Moko is bored</string>
+    <string name="notification_channel_results_description">Tasky tells you when your week or month report is ready</string>
+    <string name="notification_plan_title">Tasky is bored</string>
     <string name="notification_plan_text">Tomorrow has no tasks yet. Let\'s plan at least one?</string>
-    <string name="notification_week_title">Moko made your week report</string>
-    <string name="notification_month_title">Moko made your month report</string>
+    <string name="notification_week_title">Tasky made your week report</string>
+    <string name="notification_month_title">Tasky made your month report</string>
     <string name="notification_results_text">%1$d of %2$d tasks done. Tap to see the results.</string>
 </resources>

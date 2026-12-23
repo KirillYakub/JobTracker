@@ -123,7 +123,6 @@ class DailyTasksViewModel(
             is DailyTasksAction.OnImportFilePick -> importTasks(action.uri)
             DailyTasksAction.OnScreenResume -> startTicker()
             DailyTasksAction.OnScreenPause -> stopTicker()
-            DailyTasksAction.OnResultsClick -> Unit
         }
     }
 

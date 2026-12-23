@@ -29,7 +29,7 @@ import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.TopAppBar
+import com.kiras.core.presentation.designsystem.components.JobTrackerTopBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -113,10 +113,9 @@ private fun VacancyEditScreen(
 ) {
     Scaffold(
         topBar = {
-            TopAppBar(
-                title = {
-                    Text(text = stringResource(if (state.isNewVacancy) R.string.new_vacancy else R.string.edit_vacancy))
-                },
+            JobTrackerTopBar(
+                title = stringResource(if (state.isNewVacancy) R.string.new_vacancy else R.string.edit_vacancy),
+                subtitle = stringResource(R.string.job_search),
                 navigationIcon = {
                     IconButton(onClick = { onAction(VacancyEditAction.OnBackClick) }) {
                         Icon(

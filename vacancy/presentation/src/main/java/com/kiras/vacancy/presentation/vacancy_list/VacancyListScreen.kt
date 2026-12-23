@@ -11,7 +11,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.ExtendedFloatingActionButton
+import com.kiras.core.presentation.designsystem.components.AddButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarDuration
@@ -19,8 +19,7 @@ import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
-import androidx.compose.material3.TopAppBarDefaults
+import com.kiras.core.presentation.designsystem.components.JobTrackerTopBar
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -161,10 +160,10 @@ private fun VacancyListScreen(
 ) {
     Scaffold(
         topBar = {
-            TopAppBar(
-                title = { Text(text = stringResource(R.string.vacancies)) },
-                navigationIcon = avatar,
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.surface),
+            JobTrackerTopBar(
+                title = stringResource(R.string.vacancies),
+                subtitle = stringResource(R.string.job_search),
+                avatar = avatar,
                 actions = {
                     if (state.isExporting || state.isBackupInProgress) {
                         CircularProgressIndicator(modifier = Modifier.padding(12.dp).size(24.dp))
@@ -184,12 +183,9 @@ private fun VacancyListScreen(
             )
         },
         floatingActionButton = {
-            ExtendedFloatingActionButton(
+            AddButton(
                 onClick = { onAction(VacancyListAction.OnAddVacancyClick) },
-                icon = { Icon(imageVector = Icons.Default.Add, contentDescription = null) },
-                text = { Text(text = stringResource(R.string.add_vacancy)) },
-                containerColor = MaterialTheme.colorScheme.secondaryContainer,
-                contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
+                contentDescription = stringResource(R.string.add_vacancy),
                 modifier = Modifier.tourTarget(TourTarget.ADD_VACANCY)
             )
         },

@@ -151,7 +151,7 @@ private fun OnboardingScreen(
                 .widthIn(max = 600.dp)
                 .fillMaxWidth()
                 .imePadding()
-                .padding(16.dp),
+                .padding(start = 16.dp, top = 16.dp, end = 16.dp, bottom = if (isPanelOnTop) 16.dp else 96.dp),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalAlignment = Alignment.Bottom
         ) {

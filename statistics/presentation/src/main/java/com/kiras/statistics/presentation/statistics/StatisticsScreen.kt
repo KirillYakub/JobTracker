@@ -17,8 +17,7 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
-import androidx.compose.material3.TopAppBarDefaults
+import com.kiras.core.presentation.designsystem.components.JobTrackerTopBar
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -60,10 +59,10 @@ private fun StatisticsScreen(
 ) {
     Scaffold(
         topBar = {
-            TopAppBar(
-                title = { Text(text = stringResource(R.string.statistics)) },
-                navigationIcon = avatar,
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.surface)
+            JobTrackerTopBar(
+                title = stringResource(R.string.statistics),
+                subtitle = stringResource(R.string.job_search),
+                avatar = avatar
             )
         }
     ) { innerPadding ->
@@ -122,7 +121,7 @@ private fun StatisticsScreen(
                     modifier = Modifier
                         .fillMaxSize()
                         .verticalScroll(rememberScrollState())
-                        .padding(24.dp)
+                        .padding(start = 24.dp, top = 24.dp, end = 24.dp, bottom = 112.dp)
                 ) {
                     if (maxWidth >= 600.dp) {
                         Row(

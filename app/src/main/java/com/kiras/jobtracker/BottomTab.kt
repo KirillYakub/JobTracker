@@ -1,8 +1,9 @@
 package com.kiras.jobtracker
 
 enum class BottomTab {
+    TODAY,
+    RESULTS,
     VACANCIES,
-    TASKS,
     STATISTICS,
     REWARDS
 }

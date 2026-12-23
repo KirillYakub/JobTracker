@@ -10,68 +10,16 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.unit.dp
 
-val LightColorScheme = lightColorScheme(
-    primary = JobTrackerPrimaryLight,
-    onPrimary = JobTrackerOnPrimaryLight,
-    primaryContainer = JobTrackerPrimaryContainerLight,
-    onPrimaryContainer = JobTrackerOnPrimaryContainerLight,
-    secondary = JobTrackerSecondaryLight,
-    onSecondary = JobTrackerOnSecondaryLight,
-    secondaryContainer = JobTrackerSecondaryContainerLight,
-    onSecondaryContainer = JobTrackerOnSecondaryContainerLight,
-    tertiary = JobTrackerTertiaryLight,
-    onTertiary = JobTrackerOnTertiaryLight,
-    tertiaryContainer = JobTrackerTertiaryContainerLight,
-    onTertiaryContainer = JobTrackerOnTertiaryContainerLight,
-    error = JobTrackerErrorLight,
-    onError = JobTrackerOnErrorLight,
-    errorContainer = JobTrackerErrorContainerLight,
-    onErrorContainer = JobTrackerOnErrorContainerLight,
-    background = JobTrackerBackgroundLight,
-    onBackground = JobTrackerOnBackgroundLight,
-    surface = JobTrackerSurfaceLight,
-    onSurface = JobTrackerOnSurfaceLight,
-    surfaceVariant = JobTrackerSurfaceVariantLight,
-    onSurfaceVariant = JobTrackerOnSurfaceVariantLight,
-    outline = JobTrackerOutlineLight,
-    outlineVariant = JobTrackerOutlineVariantLight,
-    surfaceContainerLowest = JobTrackerSurfaceContainerLowestLight,
-    surfaceContainerLow = JobTrackerSurfaceContainerLowLight,
-    surfaceContainer = JobTrackerSurfaceContainerLight,
-    surfaceContainerHigh = JobTrackerSurfaceContainerHighLight,
-    surfaceContainerHighest = JobTrackerSurfaceContainerHighestLight
-)
+val LightColorScheme = lightColorScheme()
 
 val DarkColorScheme = darkColorScheme(
-    primary = JobTrackerPrimaryDark,
-    onPrimary = JobTrackerOnPrimaryDark,
-    primaryContainer = JobTrackerPrimaryContainerDark,
-    onPrimaryContainer = JobTrackerOnPrimaryContainerDark,
-    secondary = JobTrackerSecondaryDark,
-    onSecondary = JobTrackerOnSecondaryDark,
-    secondaryContainer = JobTrackerSecondaryContainerDark,
-    onSecondaryContainer = JobTrackerOnSecondaryContainerDark,
-    tertiary = JobTrackerTertiaryDark,
-    onTertiary = JobTrackerOnTertiaryDark,
-    tertiaryContainer = JobTrackerTertiaryContainerDark,
-    onTertiaryContainer = JobTrackerOnTertiaryContainerDark,
-    error = JobTrackerErrorDark,
-    onError = JobTrackerOnErrorDark,
-    errorContainer = JobTrackerErrorContainerDark,
-    onErrorContainer = JobTrackerOnErrorContainerDark,
-    background = JobTrackerBackgroundDark,
-    onBackground = JobTrackerOnBackgroundDark,
-    surface = JobTrackerSurfaceDark,
-    onSurface = JobTrackerOnSurfaceDark,
-    surfaceVariant = JobTrackerSurfaceVariantDark,
-    onSurfaceVariant = JobTrackerOnSurfaceVariantDark,
-    outline = JobTrackerOutlineDark,
-    outlineVariant = JobTrackerOutlineVariantDark,
-    surfaceContainerLowest = JobTrackerSurfaceContainerLowestDark,
-    surfaceContainerLow = JobTrackerSurfaceContainerLowDark,
-    surfaceContainer = JobTrackerSurfaceContainerDark,
-    surfaceContainerHigh = JobTrackerSurfaceContainerHighDark,
-    surfaceContainerHighest = JobTrackerSurfaceContainerHighestDark
+    background = BlackBackground,
+    surface = BlackBackground,
+    surfaceContainerLowest = BlackBackground,
+    surfaceContainerLow = BlackSurfaceContainerLow,
+    surfaceContainer = BlackSurfaceContainer,
+    surfaceContainerHigh = BlackSurfaceContainerHigh,
+    surfaceContainerHighest = BlackSurfaceContainerHighest
 )
 
 val LightRatingColors = RatingColors(

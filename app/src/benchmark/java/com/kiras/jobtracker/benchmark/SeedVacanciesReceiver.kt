@@ -3,6 +3,7 @@ package com.kiras.jobtracker.benchmark
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
+import com.kiras.companion.domain.CompanionRepository
 import com.kiras.core.database.dao.VacancyDao
 import com.kiras.core.database.entity.VacancyEntity
 import kotlinx.coroutines.CoroutineScope
@@ -14,6 +15,7 @@ import org.koin.core.component.inject
 class SeedVacanciesReceiver : BroadcastReceiver(), KoinComponent {
 
     private val vacancyDao: VacancyDao by inject()
+    private val companionRepository: CompanionRepository by inject()
     private val applicationScope: CoroutineScope by inject()
 
     override fun onReceive(context: Context, intent: Intent) {
@@ -22,6 +24,7 @@ class SeedVacanciesReceiver : BroadcastReceiver(), KoinComponent {
         applicationScope.launch(Dispatchers.IO) {
             try {
                 vacancyDao.upsertVacancies(List(count, ::createVacancy))
+                companionRepository.completeOnboarding()
             } finally {
                 pendingResult.finish()
             }

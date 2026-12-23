@@ -16,6 +16,7 @@ fun MacrobenchmarkScope.startAppWithVacancies(count: Int) {
     seedVacancies(count)
     pressHome()
     startActivityAndWait()
+    clickTab("Job search")
     vacancyTableBounds()
 }
 
@@ -44,7 +45,7 @@ fun MacrobenchmarkScope.swipeVacancyTable(bounds: Rect, direction: Direction, st
 }
 
 fun MacrobenchmarkScope.clickTab(label: String) {
-    val selector = By.text(label)
+    val selector = By.desc(label)
     check(device.wait(Until.hasObject(selector), 5_000)) { "Tab $label not found" }
     device.findObject(selector).click()
     device.waitForIdle()

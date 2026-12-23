@@ -198,7 +198,7 @@ class BackupRepositoryImpl(
     private companion object {
         const val BACKUP_VERSION = 1
         const val JSON_MIME_TYPE = "application/json"
-        const val EXPORT_FILE_PREFIX = "JobTracker_backup_"
+        const val EXPORT_FILE_PREFIX = "Tasker_backup_"
         const val EXPORT_FILE_EXTENSION = ".json"
         const val EXPORT_DATE_PATTERN = "yyyy-MM-dd_HH-mm-ss"
         const val HASH_ALGORITHM = "SHA-256"

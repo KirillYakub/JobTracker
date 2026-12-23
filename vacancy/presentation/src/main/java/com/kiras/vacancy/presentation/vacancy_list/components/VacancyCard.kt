@@ -53,10 +53,10 @@ fun VacancyCard(
     Box(modifier = modifier) {
         Surface(
             shape = MaterialTheme.shapes.large,
-            color = MaterialTheme.colorScheme.surfaceContainerLowest,
+            color = MaterialTheme.colorScheme.background,
             border = BorderStroke(
                 width = 1.dp,
-                color = if (progress.hasOffer) LocalRatingColors.current.normal else MaterialTheme.colorScheme.outlineVariant
+                color = if (progress.hasOffer) LocalRatingColors.current.normal else MaterialTheme.colorScheme.onSurface
             ),
             modifier = Modifier
                 .clip(MaterialTheme.shapes.large)
