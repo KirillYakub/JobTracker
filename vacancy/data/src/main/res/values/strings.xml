@@ -1,0 +1,31 @@
+<resources>
+    <string name="export_sheet_name">Vacancies</string>
+    <string name="export_column_company">Company</string>
+    <string name="export_column_country">Country</string>
+    <string name="export_column_position">Position</string>
+    <string name="export_column_site">Site</string>
+    <string name="export_column_recruiter">Recruiter contacted first</string>
+    <string name="export_column_link">Link</string>
+    <string name="export_column_applied">Date applied</string>
+    <string name="export_column_salary">Salary</string>
+    <string name="export_column_cv">CV file</string>
+    <string name="export_column_cv_sent">CV sent</string>
+    <string name="export_column_first_stage">1st stage</string>
+    <string name="export_column_second_stage">2nd stage</string>
+    <string name="export_column_final_stage">Final stage</string>
+    <string name="export_column_offer">Offer</string>
+    <string name="export_column_rejected">Rejected</string>
+    <string name="export_column_current_stage">Current stage</string>
+    <string name="export_column_notes">Notes</string>
+    <string name="export_column_created">Created</string>
+    <string name="export_column_updated">Updated</string>
+    <string name="export_yes">Yes</string>
+    <string name="export_no">No</string>
+    <string name="export_stage_not_sent">Not sent</string>
+    <string name="export_stage_cv_sent">CV sent</string>
+    <string name="export_stage_first">1st stage</string>
+    <string name="export_stage_second">2nd stage</string>
+    <string name="export_stage_final">Final stage</string>
+    <string name="export_stage_offer">Offer</string>
+    <string name="export_stage_rejected">Rejected</string>
+</resources>

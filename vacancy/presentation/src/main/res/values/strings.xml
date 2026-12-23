@@ -1,0 +1,82 @@
+<resources>
+    <string name="vacancies">Vacancies</string>
+    <string name="add_vacancy">Add vacancy</string>
+    <string name="no_vacancies">No vacancies yet.\nTap “Add vacancy” to create the first one.</string>
+    <string name="no_vacancies_for_filter">No vacancies for the selected countries.</string>
+    <string name="all_countries">All</string>
+    <string name="country_chip">%1$s %2$s</string>
+
+    <string name="column_company">Company</string>
+    <string name="column_country">Country</string>
+    <string name="column_position">Position</string>
+    <string name="column_site">Site</string>
+    <string name="column_link">Link</string>
+    <string name="column_applied">Applied</string>
+    <string name="column_salary">Salary</string>
+    <string name="column_cv">CV</string>
+    <string name="column_rejected">Rejected</string>
+
+    <string name="stage_not_sent">Not sent</string>
+    <string name="stage_cv_sent">CV sent</string>
+    <string name="stage_first">1st stage</string>
+    <string name="stage_second">2nd stage</string>
+    <string name="stage_final">Final stage</string>
+    <string name="stage_offer">Offer</string>
+    <string name="rejected">Rejected</string>
+    <string name="checkbox_description">%1$s, %2$s</string>
+
+    <string name="open_link">Open vacancy link</string>
+    <string name="open_cv">Open CV</string>
+    <string name="delete">Delete</string>
+    <string name="undo">Undo</string>
+    <string name="vacancy_deleted">%1$s deleted</string>
+    <string name="no_app_for_link">No app found to open this link</string>
+    <string name="no_app_for_cv">No app found to open this file</string>
+    <string name="export_to_excel">Export to Excel</string>
+    <string name="export_saved">Saved to Downloads: %1$s</string>
+    <string name="share">Share</string>
+    <string name="share_export_title">Share file</string>
+    <string name="more_options">More options</string>
+    <string name="export_backup">Export backup (JSON)</string>
+    <string name="import_backup">Import backup (JSON)</string>
+    <plurals name="backup_imported">
+        <item quantity="one">Imported %1$d vacancy.</item>
+        <item quantity="other">Imported %1$d vacancies.</item>
+    </plurals>
+    <plurals name="backup_up_to_date">
+        <item quantity="one">%1$d was already up to date.</item>
+        <item quantity="other">%1$d were already up to date.</item>
+    </plurals>
+    <string name="no_app_for_share">No app found to share this file</string>
+    <string name="storage_permission_needed">Storage permission is needed to save the file to Downloads</string>
+
+    <string name="new_vacancy">New vacancy</string>
+    <string name="edit_vacancy">Edit vacancy</string>
+    <string name="back">Back</string>
+    <string name="save">Save</string>
+    <string name="cancel">Cancel</string>
+    <string name="ok">OK</string>
+    <string name="clear">Clear</string>
+    <string name="field_country">Country *</string>
+    <string name="field_company">Company *</string>
+    <string name="field_position">Position</string>
+    <string name="field_site">Site where found</string>
+    <string name="field_link">Vacancy link *</string>
+    <string name="field_link_optional">Vacancy link (can be added later)</string>
+    <string name="field_recruiter_contact">Recruiter contacted me first</string>
+    <string name="field_recruiter_contact_hint">The vacancy link becomes optional</string>
+    <string name="column_recruiter">Recruiter</string>
+    <string name="recruiter_contact_description">Recruiter contacted first</string>
+    <string name="field_applied_date">Date applied</string>
+    <string name="field_salary">Salary</string>
+    <string name="field_notes">Notes</string>
+    <string name="field_cv">CV *</string>
+    <string name="link_invalid">Enter a valid link, e.g. linkedin.com/jobs/…</string>
+    <string name="attach_cv">Attach CV (PDF, DOC, DOCX)</string>
+    <string name="replace_cv">Replace</string>
+    <string name="select_country">Select country</string>
+    <string name="search_country">Search country</string>
+    <string name="progress">Progress</string>
+    <string name="delete_vacancy_title">Delete vacancy?</string>
+    <string name="delete_vacancy_text">%1$s and its CV will be removed.</string>
+</resources>

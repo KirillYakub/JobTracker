@@ -1,0 +1,14 @@
+plugins {
+    alias(libs.plugins.jobtracker.android.library)
+    alias(libs.plugins.jobtracker.android.room)
+}
+
+dependencies {
+    implementation(projects.rewards.domain)
+    implementation(projects.core.domain)
+    implementation(projects.core.database)
+
+    implementation(platform(libs.koin.bom))
+    implementation(libs.koin.android)
+    implementation(libs.kotlinx.coroutines.android)
+}

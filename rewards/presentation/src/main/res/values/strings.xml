@@ -1,0 +1,35 @@
+<resources>
+    <string name="rewards">Rewards</string>
+    <string name="add_reward">Add reward</string>
+    <string name="no_rewards">No rewards yet.\nAdd one, for example “Chocolate” every 5 vacancies.</string>
+    <plurals name="vacancies_added">
+        <item quantity="one">%1$d vacancy added so far</item>
+        <item quantity="other">%1$d vacancies added so far</item>
+    </plurals>
+    <plurals name="reward_every">
+        <item quantity="one">Every vacancy</item>
+        <item quantity="other">Every %1$d vacancies</item>
+    </plurals>
+    <plurals name="vacancies_until_next">
+        <item quantity="one">%1$d more vacancy until the next one</item>
+        <item quantity="other">%1$d more vacancies until the next one</item>
+    </plurals>
+    <plurals name="milestone_label">
+        <item quantity="one">For %1$d vacancy</item>
+        <item quantity="other">For %1$d vacancies</item>
+    </plurals>
+    <string name="milestone_received">Received</string>
+    <string name="milestone_waiting">Earned, tap when you’ve had it</string>
+    <string name="delete_reward">Delete reward</string>
+    <string name="reward_title">Reward *</string>
+    <string name="reward_title_placeholder">Chocolate</string>
+    <string name="reward_interval">Every N vacancies *</string>
+    <string name="add">Add</string>
+    <string name="cancel">Cancel</string>
+    <string name="delete">Delete</string>
+    <string name="claim_reward_title">Mark as received?</string>
+    <string name="claim_reward_text">%1$s for %2$d vacancies will be marked as received. This can’t be undone.</string>
+    <string name="claim_reward_confirm">Mark received</string>
+    <string name="delete_reward_title">Delete reward?</string>
+    <string name="delete_reward_text">%1$s and its received history will be removed.</string>
+</resources>

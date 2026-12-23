@@ -1,0 +1,8 @@
+<resources>
+    <string name="error_disk_full">Not enough storage space on the device</string>
+    <string name="error_file_not_found">The file could not be found</string>
+    <string name="error_file_too_large">The file is too large (max 20 MB)</string>
+    <string name="error_file_access_failed">The file could not be read or written</string>
+    <string name="error_unsupported_file_type">Only PDF, DOC and DOCX files are supported</string>
+    <string name="error_invalid_backup_file">This file is not a valid JobTracker backup</string>
+</resources>

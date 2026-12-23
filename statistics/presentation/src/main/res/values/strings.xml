@@ -1,0 +1,22 @@
+<resources>
+    <string name="statistics">Statistics</string>
+    <string name="all_countries">All</string>
+    <string name="country_chip">%1$s %2$s</string>
+    <string name="no_statistics">No vacancies yet.\nAdd vacancies in the table to see the response chart.</string>
+    <string name="no_statistics_for_filter">No vacancies for the selected countries.</string>
+    <plurals name="vacancies_total">
+        <item quantity="one">vacancy</item>
+        <item quantity="other">vacancies</item>
+    </plurals>
+    <plurals name="chart_description">
+        <item quantity="one">Response chart for %1$d vacancy</item>
+        <item quantity="other">Response chart for %1$d vacancies</item>
+    </plurals>
+    <string name="slice_not_sent">Not sent</string>
+    <string name="slice_cv_sent">CV sent, no answer yet</string>
+    <string name="slice_first_stage">1st stage</string>
+    <string name="slice_second_stage">2nd stage</string>
+    <string name="slice_final_stage">Final stage</string>
+    <string name="slice_offer">Offer</string>
+    <string name="slice_rejected">Rejected</string>
+</resources>
