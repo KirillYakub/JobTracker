@@ -24,8 +24,8 @@ projectCompileSdk = "37"
 projectTargetSdk = "37"
 projectMinSdk = "28"
 projectJavaVersion = "17"
-projectVersionCode = "3"
-projectVersionName = "1.0.2"
+projectVersionCode = "4"
+projectVersionName = "1.0.3"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }

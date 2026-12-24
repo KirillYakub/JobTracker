@@ -1,5 +1,7 @@
 package com.kiras.companion.presentation.onboarding.components
 
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
@@ -19,6 +21,7 @@ fun SpeechBubble(
         shape = RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp, bottomEnd = 20.dp, bottomStart = 4.dp),
         color = MaterialTheme.colorScheme.surfaceContainerLowest,
         contentColor = MaterialTheme.colorScheme.onSurface,
+        border = if (isSystemInDarkTheme()) BorderStroke(1.dp, MaterialTheme.colorScheme.onSurface) else null,
         shadowElevation = 2.dp
     ) {
         Text(
